@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ServiceHub | Explore Services</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Website Header -->
+    <header class="header">
+        <div class="container header-content">
+
+            <a href="index.html" class="logo">
+                ServiceHub<span>.</span>
+            </a>
+
+            <nav class="navigation" aria-label="Main navigation">
+                <a href="index.html" class="active">Home</a>
+                <a href="service-details.html">Services</a>
+                <a href="validation.html">Validation</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Welcome Section -->
+        <section class="hero">
+            <div class="container">
+
+                <p class="subtitle">WELCOME TO SERVICEHUB</p>
+
+                <h1>Find the Right Service for You</h1>
+
+                <p>
+                    Explore our available services, compare prices
+                    and durations, and find a suitable time slot.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- Services Section -->
+        <section class="services-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="subtitle">OUR COLLECTION</p>
+                        <h2>Available Services</h2>
+                    </div>
+
+                    <p id="service-count" aria-live="polite">
+                        Loading services...
+                    </p>
+                </div>
+
+
+                <!-- Search and Filter -->
+                <div class="filter-section">
+
+                    <label for="search-input">Search services</label>
+
+                    <input
+                        type="search"
+                        id="search-input"
+                        placeholder="Search by service name or ID..."
+                    >
+
+                    <label for="slot-filter">Filter by available slot</label>
+
+                    <select id="slot-filter">
+                        <option value="all">All Time Slots</option>
+                        <option value="09:00">09:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="15:30">03:30 PM</option>
+                    </select>
+
+                </div>
+
+
+                <!-- Service Cards -->
+                <div
+                    id="service-container"
+                    class="service-grid"
+                    aria-live="polite"
+                >
+                    <p>Loading services...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>
+                © 2026 ServiceHub.
+                Built as part of the SWYNEX Internship Task 01.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

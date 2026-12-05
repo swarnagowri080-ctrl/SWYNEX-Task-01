@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Details | ServiceHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">ServiceHub</a>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="service-details.html">Service Details</a>
+                <a href="validation.html">Validation</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="services-section">
+            <h1>Service Details</h1>
+            <div id="details-container">
+                <p>Loading service details...</p>
+            </div>
+            <a href="index.html" class="details-btn">Back to Services</a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 ServiceHub. All rights reserved.</p>
+    </footer>
+
+    <script>
+        async function loadServiceDetails() {
+            const container = document.getElementById("details-container");
+            const params = new URLSearchParams(window.location.search);
+            const serviceId = params.get("id");
+
+            if (!serviceId) {
+                container.innerHTML = "<p>No service ID was provided.</p>";
+                return;
+            }
+
+            try {
+                const response = await fetch("data/mock-input.json");
+
+                if (!response.ok) {
+                    throw new Error("Unable to load service data.");
+                }
+
+                const services = await response.json();
+                const service = services.find(item =>
+                    item.service_id === serviceId
+                );
+
+                if (!service) {
+                    container.innerHTML = "<p>Service not found.</p>";
+                    return;
+                }
+
+                const card = document.createElement("div");
+                card.className = "service-card";
+
+                const heading = document.createElement("h2");
+                heading.textContent = service.name;
+
+                const id = document.createElement("p");
+                id.textContent = "Service ID: " + service.service_id;
+
+                const duration = document.createElement("p");
+                duration.textContent = "Duration: " + service.duration_min + " minutes";
+
+                const price = document.createElement("p");
+                price.textContent = "Price: " + service.price;
+
+                const slot = document.createElement("p");
+                slot.textContent = "Available Slot: " + service.available_slot;
+
+                card.append(heading, id, duration, price, slot);
+                container.replaceChildren(card);
+
+            } catch (error) {
+                container.textContent = "Error: " + error.message;
+            }
+        }
+
+        loadServiceDetails();
+    </script>
+
+</body>
+</html>

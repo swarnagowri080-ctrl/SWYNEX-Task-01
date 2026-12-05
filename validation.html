@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validation | ServiceHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">ServiceHub</a>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="service-details.html">Service Details</a>
+                <a href="validation.html">Validation</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="services-section">
+            <h1>Service Validation</h1>
+            <p>Enter service information to test the validation rules.</p>
+
+            <form id="validation-form" class="service-card">
+                <label for="service-id">Service ID</label>
+                <input type="text" id="service-id"
+                       placeholder="Example: SERVICE-0001" required>
+
+                <label for="service-name">Service Name</label>
+                <input type="text" id="service-name"
+                       placeholder="Enter service name" required>
+
+                <label for="duration">Duration (minutes)</label>
+                <input type="number" id="duration"
+                       placeholder="Enter duration" required>
+
+                <label for="price">Price</label>
+                <input type="number" id="price"
+                       placeholder="Enter price" required>
+
+                <label for="slot">Available Slot</label>
+                <select id="slot" required>
+                    <option value="">Select a slot</option>
+                    <option value="09:00">09:00</option>
+                    <option value="11:00">11:00</option>
+                    <option value="15:30">15:30</option>
+                </select>
+
+                <button type="submit" class="details-btn">
+                    Validate Service
+                </button>
+            </form>
+
+            <div id="validation-result" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 ServiceHub. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const form = document.getElementById("validation-form");
+        const result = document.getElementById("validation-result");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const serviceId = document.getElementById("service-id").value.trim();
+            const name = document.getElementById("service-name").value.trim();
+            const duration = Number(document.getElementById("duration").value);
+            const price = Number(document.getElementById("price").value);
+            const slot = document.getElementById("slot").value;
+
+            let errors = [];
+
+            if (!/^SERVICE-\d{4}$/.test(serviceId)) {
+                errors.push("Service ID must follow SERVICE-0001 format.");
+            }
+
+            if (name.length === 0) {
+                errors.push("Service name is required.");
+            }
+
+            if (!Number.isFinite(duration) || duration <= 0) {
+                errors.push("Duration must be greater than zero.");
+            }
+
+            if (!Number.isFinite(price) || price < 0) {
+                errors.push("Price cannot be negative.");
+            }
+
+            if (!["09:00", "11:00", "15:30"].includes(slot)) {
+                errors.push("Please select a valid available slot.");
+            }
+
+            if (errors.length > 0) {
+                result.textContent = "Validation failed: " + errors.join(" ");
+                result.style.color = "red";
+            } else {
+                result.textContent = "Success! All service details are valid.";
+                result.style.color = "green";
+            }
+        });
+    </script>
+
+</body>
+</html>
